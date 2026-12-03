@@ -13,8 +13,6 @@ jobs:
             name: Windows
           - os: macos-15-intel
             name: Mac-Intel
-          - os: macos-latest
-            name: Mac-AppleSilicon
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
