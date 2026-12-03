@@ -1,0 +1,47 @@
+MESSPROTOKOLL-GENERATOR
+=======================
+Einmalig: Python von python.org installieren (Windows: Haken "Add to PATH" setzen).
+Windows: START.bat doppelklicken.  Mac: START.command doppelklicken
+(beim ersten Mal Rechtsklick > Öffnen; falls es nicht startet im Terminal: chmod +x START.command).
+
+Ablauf pro Auftrag:
+1. Vorlage_Messprotokoll.xlsx öffnen, Blatt "Eingabe": gelbe Felder ausfüllen, speichern, schließen.
+2. TRC- oder PDF-Dateien in den Ordner "Messdaten" kopieren
+   (Dateiname sollte Faser-Nr. und Wellenlänge enthalten, z. B. Fiber7_1550.trc).
+3. START.bat (Windows) bzw. START.command (Mac) doppelklicken.
+4. Fertig: Ordner "Ergebnis" -> Messprotokoll_<Maßnahme>.xlsx
+   Warnungen (Paare, Längen) stehen im Programmfenster und als Kommentar an der roten Faser-Nr.
+   Betroffene Fasernummern sind auf dem Blatt rot markiert (Kommentar am Feld).
+
+Regeln:
+- Die Fasern werden in fortlaufender Nummer durchgegangen. Bei jedem Längensprung (> 10 m, in "Eingabe" änderbar)
+  beginnt ein neues Blatt - auch wenn spätere Fasern wieder dieselbe Länge wie ein früheres Blatt haben.
+- Faserpaare ungerade/gerade (1/2, 3/4, ... 7/8 ...) müssen gleich lang sein, sonst Warnung.
+- Je Blatt max. 24 Fasern (12 links, 12 rechts), danach wird ein weiteres Blatt angelegt.
+- Spleißanzahl je Blatt in "Eingabe" als Standard oder direkt auf dem Blatt eintragen -> Sollwert (aSOLL) rechnet sich selbst.
+
+Pflichtfelder / Ergebnis:
+- Alle Felder (auch NVt V, Spleiße nS je Blatt, Ref-Index der gemessenen Wellenlängen) sind Pflicht. Was in "Eingabe" leer ist,
+  fragt das Programm beim Start ab; ohne vollständige Angaben wird keine Datei gespeichert.
+- Messwert = Abschnittsverlust in dB (nie die Durchschnittsdämpfung dB/km).
+- aSOLL = Faser-Dämpfungskoeffizient x Länge + nS x Spleißdämpfung (0,2 dB bis 5 km, sonst 0,1 dB).
+- Messwert <= aSOLL: grün, sonst rot (je Wellenlänge: Messwert gegen den aSOLL der gleichen Wellenlänge). Ref-Index und Abschnittslänge (km) mit 4 Nachkommastellen.
+
+AUTOMATISCH AUS DEN MESSDATEN (TRC/PDF):
+ - OTDR Geräte-Typ (Modell) und Gerät Nr. (Seriennummer)
+ - Ref-Index je Wellenlänge (Brechungsindex / IOR)
+ - Datum der Messung
+ Das Kalibrierdatum wird NICHT übernommen und muss manuell eingetragen werden.
+PFLICHTANGABEN (NVt V, Spleiße nS, Kalibrierdatum u. a.): Das Programm fragt NICHTS ab.
+ Fehlendes erscheint in der fertigen Excel-Datei ROT.
+ Fehlende Felder sind rot hinterlegt; ausgefüllt verschwindet die Farbe. Der Sollwert (aSOLL) und die
+ grün/rot-Färbung der Messwerte berechnen sich in Excel automatisch, sobald nS eingetragen ist.
+
+LOGO: Das Telekom-Logo (Datei Logo.png neben messprotokoll.py) wird automatisch oben rechts auf jedes
+ Blatt eingefügt. Sie können die Datei durch ein anderes Logo ersetzen (PNG/JPG, Dateiname Logo.png).
+ Ohne Logo.png bleibt das Schriftzeichen der Schrift "TeleLogo" stehen.
+
+UNTERSCHRIFT: Das Feld "Unterschrift" bleibt leer. Wer will, zeichnet seine Unterschrift einmalig mit der Maus:
+ UNTERSCHRIFT.command (Mac) bzw. UNTERSCHRIFT.bat (Windows) doppelklicken, im Fenster unterschreiben, "Speichern".
+ Es entsteht Unterschrift.png neben messprotokoll.py; sie wird bei jedem Lauf automatisch in alle Blätter eingesetzt.
+ Datei löschen = Feld bleibt wieder leer. (Benötigt tkinter; bei Python von python.org ist es dabei.)

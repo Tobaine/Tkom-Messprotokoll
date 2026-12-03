@@ -1,0 +1,18 @@
+MAC-APP UND WINDOWS-EXE OHNE PYTHON (automatisch über GitHub)
+
+1. Auf github.com ein kostenloses Konto anlegen und ein neues Repository erstellen (Name z. B. messprotokoll, "Private" reicht).
+2. Im Repository "Add file" > "Upload files": ALLE Dateien und Ordner aus diesem Paket hineinziehen
+   (messprotokoll.py, app.py, unterschrift.py, Vorlage_Messprotokoll.xlsx, Logo.png, LIESMICH.txt und den Ordner ".github").
+   Wichtig: der versteckte Ordner ".github/workflows/build.yml" muss mit hochgeladen werden.
+   (Einfacher: Repository per "GitHub Desktop" mit dem entpackten Ordner verbinden.)
+3. Oben auf "Actions" klicken > "App bauen (Mac + Windows)" > "Run workflow". Nach ca. 3-6 Minuten sind drei Pakete fertig.
+4. Unten auf der fertigen Ausführung die Pakete herunterladen:
+     Messprotokoll-Windows            -> Messprotokoll.exe
+     Messprotokoll-Mac-Intel          -> Messprotokoll.app  (für Ihren Intel-Mac mini)
+     Messprotokoll-Mac-AppleSilicon   -> Messprotokoll.app  (für M1/M2/M3-Macs)
+5. Paket entpacken. Messprotokoll.exe / .app, Vorlage_Messprotokoll.xlsx und die Ordner Messdaten/Ergebnis liegen
+   nebeneinander. Zum Starten die App doppelklicken.
+
+Mac: Beim ersten Start meldet macOS evtl. "nicht geöffnet" (App ist nicht von Apple signiert):
+   Rechtsklick auf die App > "Öffnen" > "Öffnen", oder in den Systemeinstellungen > Datenschutz & Sicherheit "Dennoch öffnen".
+Windows: SmartScreen zeigt evtl. "Der Computer wurde geschützt" > "Weitere Informationen" > "Trotzdem ausführen".
